@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Surprise for Madam Ji</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #ff4d8d;
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --text-color: #fff9fb;
+      --muted-text: rgba(255, 249, 251, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: "Poppins", "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000000;
+      color: var(--text-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+      transition: background 1.2s ease, color 1.2s ease;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 26rem;
+      height: 26rem;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 1.2s ease, background 1.2s ease;
+    }
+
+    body::before {
+      background: rgba(255, 77, 141, 0.12);
+      top: -8rem;
+      left: -8rem;
+    }
+
+    body::after {
+      background: rgba(255, 255, 255, 0.08);
+      bottom: -10rem;
+      right: -8rem;
+    }
+
+    .sky-mode {
+      background: 
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.6), transparent 40%),
+        linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
+      color: #0369a1;
+    }
+
+    .sky-mode::before {
+      background: rgba(255, 255, 255, 0.7);
+      opacity: 0.6;
+    }
+
+    .sky-mode::after {
+      background: rgba(14, 165, 233, 0.2);
+      opacity: 0.4;
+    }
+
+    .sky-mode .container {
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #0c4a6e;
+      box-shadow: 0 24px 60px rgba(3, 105, 161, 0.15);
+    }
+
+    .sky-mode .heart-touching-line,
+    .sky-mode .subtle,
+    .sky-mode h2,
+    .sky-mode p {
+      color: #0f172a !important;
+    }
+
+    .sky-mode .personal-lines p {
+      background: rgba(255, 255, 255, 0.6);
+      color: #0f172a;
+    }
+
+    h1, h2, p, b, strong, span, div {
+      font-family: "Poppins", "Segoe UI", system-ui, sans-serif;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      top: -50px;
+      font-size: 24px;
+      opacity: 0;
+      animation: floatDown 8s linear forwards;
+      text-shadow: 0 0 12px rgba(255,255,255,0.14);
+    }
+
+    @keyframes floatDown {
+      0% {
+        transform: translateY(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(120vh) scale(1.2) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.88);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      padding: 34px 26px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: 28px;
+      border: 1px solid var(--glass-border);
+      max-width: 420px;
+      width: 88%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      transition: transform 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease, background 1.2s ease;
+      max-height: 85vh;
+      overflow-y: auto;
+      animation: fadeUp 0.55s ease both;
+    }
+
+    .container:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    button {
+      background: linear-gradient(135deg, var(--accent), #ff7aa2);
+      color: white;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.98rem;
+      width: 100%;
+      margin-top: 15px;
+      box-shadow: 0 10px 24px rgba(255, 77, 141, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      position: relative;
+      overflow: hidden;
+      outline: none;
+    }
+
+    button:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 14px 30px rgba(255, 77, 141, 0.34);
+      filter: brightness(1.03);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -120%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.9), transparent);
+      transform: rotate(25deg);
+      animation: sweep 2.8s infinite linear;
+    }
+
+    @keyframes sweep {
+      0% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+      perspective: 1000px;
+      animation: fadeUp 0.55s ease both;
+    }
+
+    .card {
+      height: 75px;
+      cursor: pointer;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+      border-radius: 16px;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .card-front {
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 28px;
+      user-select: none;
+    }
+
+    .card-back {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: var(--accent);
+      transform: rotateY(180deg);
+      overflow: hidden;
+    }
+
+    .card-back img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .quiz-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 20px 0 10px;
+      animation: fadeUp 0.55s ease both;
+    }
+
+    .quiz-option {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--glass-border);
+      padding: 14px;
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 1.02rem;
+      font-weight: 600;
+      transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .quiz-option:hover {
+      background: rgba(255, 77, 141, 0.18);
+      transform: translateY(-1px) scale(1.01);
+      border-color: rgba(255, 77, 141, 0.35);
+    }
+
+    .personal-box {
+      margin: 14px 0 18px;
+      padding: 14px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+      animation: fadeUp 0.55s ease both;
+    }
+
+    .personal-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .personal-lines p {
+      margin: 0;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 4px solid var(--accent);
+      font-style: italic;
+      text-align: left;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .photo-frame {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 15px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 5px solid rgba(255,255,255,0.95);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      animation: popIn 0.4s ease both;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .heart-touching-line {
+      font-size: 1.04rem;
+      font-weight: 500;
+      line-height: 1.7;
+      color: var(--text-color);
+      animation: fadeUp 0.55s ease both;
+    }
+
+    .emoji-overlay {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 100px;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: all 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-shadow: 0 0 24px rgba(255,255,255,0.2);
+    }
+
+    .emoji-zoom {
+      transform: translate(-50%, -50%) scale(1.5);
+      opacity: 1;
+    }
+
+    .runaway-btn {
+      position: relative;
+      background: linear-gradient(135deg, #555, #222);
+      box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+      transition: left 0.15s ease, top 0.15s ease;
+    }
+
+    .subtle {
+      color: var(--muted-text);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        width: 92%;
+        padding: 28px 18px;
+        border-radius: 24px;
+      }
+
+      .photo-frame {
+        width: 176px;
+        height: 176px;
+      }
+
+      .game-grid {
+        gap: 8px;
+      }
+
+      .card {
+        height: 68px;
+      }
+    }
+  </style>
+</head>
+<body id="mainBody">
+  <audio id="bdayAudio" src="jadugarni.mp3" loop></audio>
+
+  <div class="hearts-bg" id="hearts-bg"></div>
+  <div id="bigEmoji" class="emoji-overlay">💖</div>
+
+  <div id="wish-data" class="hidden">
+Happy Birthday Madam Jii 🎀✨
+Aap sach main bahut achhi colleague ho aur hamesha support karti ho 🤍
+Aapka nature aur baat karne ka tareeka bahut achha lagta hai 💫
+Aap hamesha aise hi khush raho aur smile karti raho 🌸
+Have a great year ahead Madam Jii 🎉
+  </div>
+
+  <div id="step1" class="container">
+    <h1>It’s Your Special Day 🎀</h1>
+    <p class="subtle">A small surprise, made with a lot of heart ✨</p>
+    <button onclick="goTo('Game')">START KRTE HAI MADAM JII 💖</button>
+  </div>
+
+  <div id="stepGame" class="container hidden">
+    <h2 style="font-size:1.4rem;">Chota Sa Challenge! 🎮</h2>
+    <p class="subtle">Aage badhne se pehle same photos ko match karein! 💞</p>
+    <div class="game-grid" id="grid"></div>
+    <button id="gameNextBtn" class="hidden" onclick="goTo(2)">CUTE SURPRISE UNLOCKED - AAGE CHALEIN ✨</button>
+  </div>
+
+  <div id="step2" class="container hidden">
+    <h1>Have a look at it Madam Jii ✨</h1>
+    <button onclick="goTo('Quiz')">AAGE CHALEIN 🎀</button>
+  </div>
+
+  <div id="stepQuiz" class="container hidden">
+    <h2 style="font-size:1.4rem;">Ek Chota Sa Pop Quiz 🎀</h2>
+    <p class="subtle">Inme se kaun sa emoji Madam Jii ki personality ko sabse sahi match karta hai? ✨</p>
+    <div class="quiz-box">
+      <div id="opt-lion" class="quiz-option" onclick="answerQuiz('lion')">🕊️ Angry bird</div>
+      <div id="opt-chatty" class="quiz-option" onclick="answerQuiz('chatty')">💬 Non-Stop Chatty Box</div>
+      <div id="opt-flower" class="quiz-option" onclick="answerQuiz('flower')">🌸 Pyaari Soft Flower</div>
+    </div>
+    <p id="quiz-error-msg" class="subtle" style="min-height:20px;"></p>
+    <button id="quizNextBtn" class="hidden" onclick="goTo(3)">WAH! AB LIGHTS CHALATE HAIN 💡</button>
+  </div>
+
+  <div id="step3" class="container hidden">
+    <h1>The Stage is Set... ✨</h1>
+    <button onclick="turnOnLights()">TURN ON LIGHTS 💡</button>
+  </div>
+
+  <div id="step4" class="container hidden">
+    <h1>Music makes it better... 🎶</h1>
+    <button onclick="playMusic()">SAYAD YE SONG AAPKO PASAND AAY MADAM JII 🎧</button>
+  </div>
+
+  <div id="step5" class="container hidden">
+    <h1>Let the colors fly! 🎈</h1>
+    <button onclick="releaseBalloons()">FLY BALLOONS 🎊</button>
+  </div>
+
+  <div id="step6" class="container hidden">
+    <h1 style="color:var(--accent);">Madam Jii 🤍</h1>
+    <p id="type-target" class="heart-touching-line"></p>
+    <button id="btn-6" class="hidden" onclick="goTo(65)">KUCH KHAS BAATEIN ✨</button>
+  </div>
+
+  <div id="step65" class="container hidden">
+    <h1 style="color:var(--accent);">Sirf Aapke Liye... 🎀</h1>
+    <div class="personal-box">
+      <div class="personal-lines">
+        <p>Madem jii aap jaisa supportive insaan milna meri life ka lucky moment hai. 🤍</p>
+        <p>Aapne mujhe kaafi cheeze seekhne aur improve hone me help ki hai. 🥰</p>
+        <p>Madem Jiiiiii mere liye aap bhut supportive ho especially office time pr. 🤍</p>
+        <p>Jo aap kabhi kabhi bacho jaisa behave krte ho, mujko vo sabse zyada pasand hai. 😜</p>
+        <p>Madem jii, aapki simplicity aur natural nature mujhe bhut acha lagta hai. 🤍</p>
+        <p>Madam Jii aapki smile sachii bhut cute lagti hai... ✨</p>
+        <p>Dusron ke liye aap ek achhe insaan ho, aur mere liye ek bahut special guide 🌟</p>
+        <p>Kabhi kabhi lagta hai agar office mein aapki guidance na hoti, toh main kabka error de chuka hota. Thanks Madam Jiiiiii 🤍! 💻</p>
+        <p>Madam Jii aap Pink suit main seriously bhut cute lagte ho 🫣</p>
+      </div>
+    </div>
+    <button onclick="goTo(7)">EK AAKHRI SURPRISE 💖</button>
+  </div>
+
+  <div id="step7" class="container hidden">
+    <div class="photo-frame">
+      <img src="WhatsApp Image 2026-06-12 at 11.24.34 AM.jpeg" alt="Madam Jii">
+    </div>
+    <p id="shayri1-text" class="heart-touching-line"></p>
+    <button onclick="goTo(8)">EK AUR PYARI SI BAAT ✨</button>
+  </div>
+
+  <div id="step8" class="container hidden">
+    <div class="photo-frame">
+      <img src="WhatsApp Image 2026-06-12 at 11.24.34 AM.jpeg" alt="Madam Jii">
+    </div>
+    <p id="shayri2-text" class="heart-touching-line"></p>
+    <button onclick="goTo('85')">EK AAKHRI BAAT 🌸</button>
+  </div>
+
+  <div id="step85" class="container hidden">
+    <h1 style="color:var(--accent);">Ek Choti Si Promise... 💗</h1>
+    <p class="heart-touching-line" style="font-size:1.08rem; font-style:italic;">Aapki smile sabse pyari hai 😊✨</p>
+    <button onclick="promiseAndZoom()">CLICK IF YOU PROMISE TO ALWAYS KEEP SMILING 🤍</button>
+  </div>
+
+  <div id="stepTreat" class="container hidden">
+    <h1 style="color:var(--accent);">Promise Accepted 🎉</h1>
+    <p class="subtle">Ab party toh banti hai. Choice aapki hai 😉</p>
+    <button onclick="setTreat('Pizza')">PIZZA PARTY 🍕</button>
+    <button onclick="setTreat('Coffee')">COFFEE ☕</button>
+    <button onclick="setTreat('Big Party')">JO AAP BOLO 🎀</button>
+    <button id="runaway-btn" class="runaway-btn" onmouseover="runAway()" onclick="runAway()" ontouchstart="runAway()">TREAT NAHI MILEGI 😜</button>
+  </div>
+
+  <div id="step9" class="container hidden">
+    <div style="font-size:50px;">🎉</div>
+    <h1 style="color:var(--accent);">Once Again... 💖</h1>
+    <h2>Happy Birthday Madam Jii 🎂</h2>
+    <p style="font-style:italic; line-height:1.6;">
+      Aapki care, support aur guidance mere liye hamesha special rahegi 🤍
+      <br>Bas aap aise hi smile karti raho 🌸
+    </p>
+    <div id="final-treat-msg" style="background:rgba(255,77,141,0.16); padding:10px; border-radius:10px; margin:10px 0;"></div>
+    <div style="font-size:40px;">💖</div>
+  </div>
+
+  <script>
+    const bodyTag = document.getElementById("mainBody");
+    const audio = document.getElementById("bdayAudio");
+    const images = ["meme 1.jpeg","meme 1.jpeg","meme 2.jpeg","meme 2.jpeg","meme 3.jpeg","meme 3.jpeg","meme 4.jpeg","meme 4.jpeg"];
+    let flippedCards = [];
+    let matchedPairs = 0;
+
+    // Standard Fisher-Yates Shuffle Algorithm for uniform card shuffling
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function initGame() {
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      flippedCards = [];
+      matchedPairs = 0;
+      document.getElementById("gameNextBtn").classList.add("hidden");
+      
+      const shuffled = shuffle([...images]);
+      shuffled.forEach((imgSrc) => {
+        const card = document.createElement("div");
+        card.classList.add("card");
+        card.dataset.image = imgSrc;
+
+        card.innerHTML = `
+          <div class="card-front">💗</div>
+          <div class="card-back"><img src="${imgSrc}" alt="Madam Jii" /></div>
+        `;
+        
+        card.addEventListener("click", flipCard);
+        grid.appendChild(card);
+      });
+    }
+
+    function flipCard() {
+      if (flippedCards.length === 2 || this.classList.contains("flipped")) return;
+      this.classList.add("flipped");
+      flippedCards.push(this);
+      if (flippedCards.length === 2) setTimeout(checkMatch, 650);
+    }
+
+    function checkMatch() {
+      const [card1, card2] = flippedCards;
+      if (card1.dataset.image === card2.dataset.image) {
+        matchedPairs++;
+        if (matchedPairs === 4) {
+          confetti({ particleCount: 80, spread: 60, origin: { y: 0.6 } });
+          document.getElementById("gameNextBtn").classList.remove("hidden");
+        }
+      } else {
+        card1.classList.remove("flipped");
+        card2.classList.remove("flipped");
+      }
+      flippedCards = [];
+    }
+
+    function answerQuiz(choice) {
+      const msg = document.getElementById("quiz-error-msg");
+      const nextBtn = document.getElementById("quizNextBtn");
+      
+      // Reset choices layout
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.style.background = "rgba(255, 255, 255, 0.12)";
+        opt.style.color = "";
+        opt.style.borderColor = "var(--glass-border)";
+      });
+
+      if (choice === "lion") {
+        msg.style.color = bodyTag.classList.contains("sky-mode") ? "#0f172a" : "#fff";
+        msg.innerHTML = "Nahi yr madam jiiii! Aap itne gusse wale thodi na ho...😜🦁";
+        nextBtn.classList.add("hidden");
+      } else if (choice === "chatty") {
+        msg.style.color = bodyTag.classList.contains("sky-mode") ? "#0f172a" : "#fff";
+        msg.innerHTML = "Areee Madam Jii! Itni baatein bhi nahi karti... bas kabhi kabhi trainee ko exclusive coaching dene lag jaati ho!👀😂";
+        nextBtn.classList.add("hidden");
+      } else if (choice === "flower") {
+        const correctOpt = document.getElementById("opt-flower");
+        correctOpt.style.background = "#22c55e"; // Beautiful Green Background
+        correctOpt.style.color = "#ffffff";      // Sharp White Text
+        correctOpt.style.borderColor = "#16a34a";
+        
+        msg.style.color = "#16a34a";
+        msg.innerHTML = "Ek dam sahi Madem jii! Aap sachiii bohot supportive aur humble ho. 🌸💝🧿";
+        nextBtn.classList.remove("hidden");
+        confetti({ particleCount: 60, spread: 40, origin: { y: 0.6 } });
+      }
+    }
+
+    function runAway() {
+      const btn = document.getElementById("runaway-btn");
+      btn.style.left = (Math.random() * 160 - 80) + "px";
+      btn.style.top = (Math.random() * 100 - 50) + "px";
+    }
+
+    function typeEffect(elementId, sourceId, speed, btnId) {
+      const text = document.getElementById(sourceId).innerText.trim();
+      const target = document.getElementById(elementId);
+      const btn = document.getElementById(btnId);
+      let i = 0;
+      target.innerHTML = "";
+      function typing() {
+        if (i < text.length) {
+          target.innerHTML += text.charAt(i++);
+          setTimeout(typing, speed);
+        } else if (btn) {
+          btn.classList.remove("hidden");
+        }
+      }
+      typing();
+    }
+
+    function goTo(id) {
+      document.querySelectorAll(".container").forEach(c => c.classList.add("hidden"));
+      const next = document.getElementById("step" + id);
+      if (next) {
+        next.classList.remove("hidden");
+        next.style.animation = "none";
+        next.offsetHeight;
+        next.style.animation = "fadeUp 0.55s ease both";
+      }
+
+      if (id === "Game") initGame();
+      if (id === 6) typeEffect("type-target", "wish-data", 38, "btn-6");
+      if (id === 7) {
+        document.getElementById("shayri1-text").innerHTML =
+          "Madam Jii aapki vibe badi achhi lagti hai ✨<br>" +
+          "Baatein aapki simple par sachhi lagti hain 🤍<br>" +
+          "Abhi bas dost hi sahi,<br>" +
+          "Par aapki company hamesha achhi lagti hai 💫";
+        confetti({ particleCount: 110, spread: 70, origin: { y: 0.6 } });
+      }
+      if (id === 8) {
+        document.getElementById("shayri2-text").innerHTML =
+          "Aap itni simple ho ki samajh hi nahi aata kaise 🌸<br>" +
+          "Par baat karu toh waqt ud jaata hai waise ✨<br>" +
+          "Main shayar toh nahi hoon,<br>" +
+          "Par aap aayi toh alfaaz thode shararti hone lage jaise 💖";
+        confetti({ particleCount: 110, spread: 70, origin: { y: 0.6 } });
+      }
+      if (id === 9) runFinalConfetti();
+    }
+
+    function turnOnLights() {
+      bodyTag.classList.add("sky-mode");
+      goTo(4);
+    }
+
+    function playMusic() {
+      audio.play().catch(e => console.log("Audio play failed", e));
+      goTo(5);
+    }
+
+    function releaseBalloons() {
+      confetti({ particleCount: 180, spread: 100, origin: { y: 0.6 } });
+      setTimeout(() => goTo(6), 1300);
+    }
+
+    function promiseAndZoom() {
+      const emoji = document.getElementById("bigEmoji");
+      emoji.classList.add("emoji-zoom");
+      setTimeout(() => {
+        emoji.classList.remove("emoji-zoom");
+        goTo("Treat");
+      }, 1000);
+    }
+
+    function setTreat(choice) {
+      document.getElementById("final-treat-msg").innerHTML = "<b>Treat Locked:</b> " + choice;
+      goTo(9);
+      const myPhoneNumber = "919518064894";
+      const messageText = choice + " main nahi bhulungi, treat dena!";
+      setTimeout(() => window.open("https://wa.me/" + myPhoneNumber + "?text=" + encodeURIComponent(messageText), "_blank"), 1800);
+    }
+
+    function runFinalConfetti() {
+      let end = Date.now() + 5 * 1000;
+      function frame() {
+        confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 } });
+        confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 } });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      }
+      frame();
+    }
+
+    const heartChars = ["💗","💖","💞","🌸","✨","🎀"];
+    setInterval(() => {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.innerHTML = heartChars[Math.floor(Math.random() * heartChars.length)];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.animationDuration = (5 + Math.random() * 3) + "s";
+      h.style.fontSize = (18 + Math.random() * 16) + "px";
+      document.getElementById("hearts-bg").appendChild(h);
+      setTimeout(() => h.remove(), 9000);
+    }, 220);
+  </script>
+</body>
+</html>
